@@ -58,14 +58,14 @@ public class Workflow {
     public Set<Node> getPredecessors(int node){
         return this.graph.get(node-1);
     }
-    public Set<Node> getAllPredecessors(int node){
-        HashSet<Node> predecessors = new HashSet<>();
+    public Set<Integer> getAllPredecessors(int node){
+        HashSet<Integer> predecessors = new HashSet<>();
         Queue<Node> queue = new LinkedList<>();
         queue.add(nodes[node-1]);
         while(!queue.isEmpty()){
             Node current = queue.poll();
             for(Node predecessor: graph.get(current.id-1)){
-                if(predecessors.add(predecessor))
+                if(predecessors.add(predecessor.id))
                     queue.add(predecessor);
             }
         }
