@@ -4,7 +4,7 @@ import java.util.*;
 
 public class Workflow {
 //    public boolean[][] graph;
-    private final ArrayList<HashSet<Node>> graph;
+    private final ArrayList<HashSet<Node>> graph;   //reverse adjacency list
     private final Node[] nodes;
     private final HashMap<String, Integer> jobTypes = new HashMap<>();//jobType -> processingTime
     public static class Node{
@@ -45,7 +45,8 @@ public class Workflow {
         return this.nodes.length;
     }
     public void addEdge(int from, int to){
-        this.graph.get(from-1).add(this.nodes[to-1]);
+//        this.graph.get(from-1).add(this.nodes[to-1]);
+        this.graph.get(to-1).add(this.nodes[from-1]);
     }
     public void removeEdge(int from, int to){
         this.graph.get(from-1).remove(this.nodes[to-1]);
@@ -53,8 +54,22 @@ public class Workflow {
     public boolean hasEdge(int from, int to){
         return this.graph.get(from-1).contains(this.nodes[to-1]);
     }
-    public Set<Node> getSuccessors(int node){
+
+    public Set<Node> getPredecessors(int node){
         return this.graph.get(node-1);
+    }
+    public Set<Node> getAllPredecessors(int node){
+        HashSet<Node> predecessors = new HashSet<>();
+        Queue<Node> queue = new LinkedList<>();
+        queue.add(nodes[node-1]);
+        while(!queue.isEmpty()){
+            Node current = queue.poll();
+            for(Node predecessor: graph.get(current.id-1)){
+                if(predecessors.add(predecessor))
+                    queue.add(predecessor);
+            }
+        }
+        return predecessors;
     }
 
     /**
