@@ -1,6 +1,9 @@
 package common.Schedule;
 
+import EX2.TabuList;
 import common.Workflow;
+
+import java.util.HashSet;
 
 abstract public class Schedule {
     protected Workflow workflow;
@@ -20,12 +23,58 @@ abstract public class Schedule {
         this.workflow = workflow;
     }
 
-//    public int[] getSchedule() {
-//        return schedule;
-//    }
-//    public void setSchedule(int[] schedule) {
-//        this.schedule = schedule;
-//    }
+    private int swapIndex=0;
+    private int startIndex;
+
+    public void setStartIndex() {
+        startIndex=swapIndex;
+    }
+    private void swapSchedule(int i){
+        int temp = schedule[i];
+        schedule[i] = schedule[i+1];
+        schedule[i+1] = temp;
+    }
+    public boolean changeToNextNeighbour(){
+        return changeToNextNeighbour(true);
+    }
+    public boolean changeToNextNeighbour(boolean checkScheduleValidity){
+        do{
+            if(swapIndex==startIndex)
+                return false;
+            swapSchedule(swapIndex);
+            swapIndex=scheduleIndexPlus();
+        }while(checkScheduleValidity && !isScheduleValid());
+        return true;
+    }
+    private int scheduleIndexMinus(){
+        if (swapIndex == 0)
+            return schedule.length - 2;
+        else
+            return swapIndex - 1;
+    }
+    private int scheduleIndexPlus(){
+        if (swapIndex == schedule.length - 2)
+            return 0;
+        else
+            return swapIndex + 1;
+    }
+    public void revertNeighbourChange(){
+        swapSchedule(scheduleIndexMinus());
+    }
+    public TabuList.TabuPair getLastPairSwapped(){
+            return new TabuList.TabuPair(schedule[startIndex-1], schedule[startIndex]);
+    }
+    public boolean isScheduleValid(){
+        HashSet<Integer> encountered = new HashSet<>(schedule.length);
+        for (int j : schedule) {
+            encountered.add(j);
+            if (!encountered.containsAll(workflow.getAllPredecessors(j)))
+                return false;
+        }
+        return true;
+    }
+
+
 
     /**
      * Calculate the completion times of the schedule
