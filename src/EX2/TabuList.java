@@ -1,0 +1,92 @@
+package EX2;
+
+import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.Objects;
+import java.util.Queue;
+
+public class TabuList {
+    public static class TabuPair{
+        final int first, second;
+
+        private TabuPair(int first, int second) {
+            if (first <= second){
+                this.first = first;
+                this.second = second;
+            }
+            else{
+                this.first = second;
+                this.second = first;
+            }
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (o == null || getClass() != o.getClass()) return false;
+            TabuPair tabuPair = (TabuPair) o;
+//            return (first == tabuPair.first && second == tabuPair.second)||(first == tabuPair.second && second == tabuPair.first);    //do in constructor instead
+            return (first == tabuPair.first && second == tabuPair.second);
+        }
+
+        @Override
+        public int hashCode() {
+           /* if (first <= second)  //do in constructor instead
+                return Objects.hash(first, second);
+            else
+                return Objects.hash(second, first);*/
+            return Objects.hash(first, second);
+        }
+    }
+    final private int size;
+    private final Queue<TabuPair> removalQueue = new LinkedList<>();
+    private final HashSet<TabuPair> tabuSet = new HashSet<>();
+    public TabuList(int L){
+        this.size = L;
+    }
+
+    /**
+     *
+     * @param first
+     * @param second
+     * @return true if the pair is added to the tabu list, false otherwise
+     */
+    public boolean addTabu(int first, int second){
+        TabuPair tabuPair = new TabuPair(first, second);
+        if(tabuSet.contains(tabuPair))
+            return false;
+        if(removalQueue.size() == size)
+            tabuSet.remove(removalQueue.poll());
+        removalQueue.add(tabuPair);
+        tabuSet.add(tabuPair);
+        return true;
+    }
+
+    /**
+     * check if the pair is in the tabu list
+     * @param first
+     * @param second
+     * @return true if the pair is in the tabu list, false otherwise
+     */
+    public boolean isIn(int first, int second){
+        return tabuSet.contains(new TabuPair(first, second));
+    }
+
+    /**
+     * test the Tabu class
+     * @param args
+     */
+    public static void main(String[] args) {
+        TabuList tabuList = new TabuList(3);
+        System.out.println(tabuList.isIn(2,1));//false
+        System.out.println(tabuList.addTabu(1, 2));//true
+        System.out.println(tabuList.isIn(2,1));//true
+        System.out.println(tabuList.isIn(1, 2));//true
+        System.out.println(tabuList.addTabu(1, 3));//true
+        System.out.println(tabuList.addTabu(1, 5));//true
+        System.out.println(tabuList.isIn(2,1));//true
+        System.out.println(tabuList.addTabu(1, 6));//true
+        System.out.println(tabuList.isIn(2,1));//false
+
+    }
+}
