@@ -43,13 +43,13 @@ public class WorkflowFactory {
         workflow.addEdge(30, 23);
         workflow.addEdge(30, 29);
 
-        workflow.addJobType("onnx", 3);
-        workflow.addJobType("muse", 10);
-        workflow.addJobType("emboss", 2);
-        workflow.addJobType("blur", 5);
-        workflow.addJobType("wave", 6);
-        workflow.addJobType("vii", 14);
-        workflow.addJobType("night", 18);
+        workflow.addOrReplaceJobType("onnx", 3);
+        workflow.addOrReplaceJobType("muse", 10);
+        workflow.addOrReplaceJobType("emboss", 2);
+        workflow.addOrReplaceJobType("blur", 5);
+        workflow.addOrReplaceJobType("wave", 6);
+        workflow.addOrReplaceJobType("vii", 14);
+        workflow.addOrReplaceJobType("night", 18);
 
         workflow.setJobType(1, "onnx");
         workflow.setDueDate(1, 172);
@@ -116,4 +116,6 @@ public class WorkflowFactory {
 
         return workflow;
     }
+
+
 }

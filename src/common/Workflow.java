@@ -6,7 +6,7 @@ public class Workflow {
 //    public boolean[][] graph;
     private final ArrayList<HashSet<Node>> graph;
     private final Node[] nodes;
-    private final HashMap<String, Integer> jobTypes = new HashMap<>();
+    private final HashMap<String, Integer> jobTypes = new HashMap<>();//jobType -> processingTime
     public static class Node{
         private final int id;
         public String jobType;
@@ -41,6 +41,9 @@ public class Workflow {
             this.nodes[i] = new Node(i+1);
         }
     }
+    public int size(){
+        return this.nodes.length;
+    }
     public void addEdge(int from, int to){
         this.graph.get(from-1).add(this.nodes[to-1]);
     }
@@ -54,19 +57,36 @@ public class Workflow {
         return this.graph.get(node-1);
     }
 
-    public void addJobType(String jobType, int processingTime){
+    /**
+     * add or replace a job type for nodes
+     * @param jobType job type name
+     */
+    public void addOrReplaceJobType(String jobType, int processingTime){
         this.jobTypes.put(jobType, processingTime);
     }
+    /**
+     * remove a job type for nodes
+     * @param jobType job type name
+     */
     public void removeJobType(String jobType){
         this.jobTypes.remove(jobType);
     }
-    public void setJobType(int node, String jobType){
-        this.nodes[node-1].jobType = jobType;
-    }
+    /**
+     * get the job type of the node
+     * @param node
+     * @return job type of the node
+     */
     public String getJobType(int node){
         return this.nodes[node-1].jobType;
     }
-
+    /**
+     * set the job type of the node
+     * @param node
+     * @param jobType
+     */
+    public void setJobType(int node, String jobType){
+        this.nodes[node-1].jobType = jobType;
+    }
     public int getProcessingTime(int node){
         return this.jobTypes.get(this.nodes[node-1].jobType);
     }
