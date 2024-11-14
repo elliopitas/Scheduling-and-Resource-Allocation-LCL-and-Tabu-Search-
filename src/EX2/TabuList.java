@@ -9,7 +9,7 @@ public class TabuList {
     public static class TabuPair{
         final int first, second;
 
-        private TabuPair(int first, int second) {
+        public TabuPair(int first, int second) {
             if (first <= second){
                 this.first = first;
                 this.second = second;
@@ -47,12 +47,10 @@ public class TabuList {
 
     /**
      *
-     * @param first
-     * @param second
+     * @param tabuPair
      * @return true if the pair is added to the tabu list, false otherwise
      */
-    public boolean addTabu(int first, int second){
-        TabuPair tabuPair = new TabuPair(first, second);
+    public boolean addTabu(TabuPair tabuPair){
         if(tabuSet.contains(tabuPair))
             return false;
         if(removalQueue.size() == size)
@@ -61,7 +59,24 @@ public class TabuList {
         tabuSet.add(tabuPair);
         return true;
     }
+    /**
+     *
+     * @param first
+     * @param second
+     * @return true if the pair is added to the tabu list, false otherwise
+     */
+    public boolean addTabu(int first, int second){
+       return addTabu(new TabuPair(first, second));
+    }
 
+    /**
+     * check if the pair is in the tabu list
+     * @param tabuPair
+     * @return true if the pair is in the tabu list, false otherwise
+     */
+    public boolean isIn(TabuPair tabuPair){
+        return tabuSet.contains(tabuPair);
+    }
     /**
      * check if the pair is in the tabu list
      * @param first
@@ -69,7 +84,7 @@ public class TabuList {
      * @return true if the pair is in the tabu list, false otherwise
      */
     public boolean isIn(int first, int second){
-        return tabuSet.contains(new TabuPair(first, second));
+        return isIn(new TabuPair(first, second));
     }
 
     /**
