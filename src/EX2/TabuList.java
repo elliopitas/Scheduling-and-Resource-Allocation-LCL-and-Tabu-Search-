@@ -6,8 +6,14 @@ import java.util.Objects;
 import java.util.Queue;
 
 public class TabuList {
+
     public static class TabuPair{
         final int first, second;
+
+        @Override
+        public String toString() {
+            return String.format("{%d,%d}",first, second);
+        }
 
         public TabuPair(int first, int second) {
             if (first <= second){
@@ -85,6 +91,11 @@ public class TabuList {
      */
     public boolean isIn(int first, int second){
         return isIn(new TabuPair(first, second));
+    }
+
+    @Override
+    public String toString() {
+        return tabuSet.toString();
     }
 
     /**

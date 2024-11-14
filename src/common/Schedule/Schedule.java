@@ -25,9 +25,11 @@ abstract public class Schedule {
 
     private int swapIndex=0;
     private int startIndex;
+    private boolean notFirstTime =false;
 
     public void setStartIndex() {
         startIndex=swapIndex;
+        notFirstTime =false;
     }
     private void swapSchedule(int i){
         int temp = schedule[i];
@@ -39,8 +41,12 @@ abstract public class Schedule {
     }
     public boolean changeToNextNeighbour(boolean checkScheduleValidity){
         do{
-            if(swapIndex==startIndex)
-                return false;
+            if(notFirstTime){
+                revertNeighbourChange();
+                if(swapIndex==startIndex)
+                    return false;
+            }else
+                notFirstTime = true;
             swapSchedule(swapIndex);
             swapIndex=scheduleIndexPlus();
         }while(checkScheduleValidity && !isScheduleValid());
@@ -62,7 +68,8 @@ abstract public class Schedule {
         swapSchedule(scheduleIndexMinus());
     }
     public TabuList.TabuPair getLastPairSwapped(){
-            return new TabuList.TabuPair(schedule[startIndex-1], schedule[startIndex]);
+            int previusIndex=scheduleIndexMinus();
+            return new TabuList.TabuPair(schedule[previusIndex], schedule[previusIndex+1]);
     }
     public boolean isScheduleValid(){
         HashSet<Integer> encountered = new HashSet<>(schedule.length);
