@@ -7,10 +7,7 @@ import common.workflow.WorkflowFactory;
 import common.utilities;
 import org.nocrala.tools.texttablefmt.BorderStyle;
 import org.nocrala.tools.texttablefmt.Table;
-import org.nocrala.tools.texttablefmt.CellStyle;
 import org.nocrala.tools.texttablefmt.ShownBorders;
-import org.w3c.dom.Text;
-
 import java.util.ArrayList;
 
 public class TabuSearch {
