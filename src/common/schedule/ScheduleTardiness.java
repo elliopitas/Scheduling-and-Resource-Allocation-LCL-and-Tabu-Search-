@@ -1,9 +1,10 @@
-package common.Schedule;
+package common.schedule;
 
-import common.Workflow;
+import common.workflow.Workflow;
+import common.workflow.jobTypes.JobTypeInformation;
 
 public class ScheduleTardiness extends Schedule{
-    public ScheduleTardiness(Workflow workflow, int[] initialSchedule) {
+    public ScheduleTardiness(Workflow<JobTypeInformation> workflow, int[] initialSchedule) {
         super(workflow, initialSchedule);
     }
 
@@ -24,23 +25,23 @@ public class ScheduleTardiness extends Schedule{
         Workflow workflow = new Workflow(5);
 
 
-        workflow.addOrReplaceJobType("A", 1);
+        workflow.addOrReplaceJobType("A", new JobTypeInformation(1));
         workflow.setJobType(1, "A");
         workflow.setDueDate(1, 1);
 
-        workflow.addOrReplaceJobType("B", 2);
+        workflow.addOrReplaceJobType("B", new JobTypeInformation(2));
         workflow.setJobType(2, "B");
         workflow.setDueDate(2, 2);
 
-        workflow.addOrReplaceJobType("C", 3);
+        workflow.addOrReplaceJobType("C", new JobTypeInformation(3));
         workflow.setJobType(3, "C");
         workflow.setDueDate(3, 3);
 
-        workflow.addOrReplaceJobType("D", 4);
+        workflow.addOrReplaceJobType("D", new JobTypeInformation(4));
         workflow.setJobType(4, "D");
         workflow.setDueDate(4, 4);
 
-        workflow.addOrReplaceJobType("E", 5);
+        workflow.addOrReplaceJobType("E", new JobTypeInformation(5));
         workflow.setJobType(5, "E");
         workflow.setDueDate(5, 5);
 

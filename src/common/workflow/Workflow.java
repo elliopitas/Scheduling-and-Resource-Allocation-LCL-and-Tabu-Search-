@@ -1,12 +1,14 @@
-package common;
+package common.workflow;
+
+import common.workflow.jobTypes.JobTypeInformation;
 
 import java.util.*;
 
-public class Workflow {
+public class Workflow<JobTypeInfo extends JobTypeInformation> {
 //    public boolean[][] graph;
     private final ArrayList<HashSet<Node>> graph;   //reverse adjacency list
     private final Node[] nodes;
-    private final HashMap<String, Integer> jobTypes = new HashMap<>();//jobType -> processingTime
+    private final HashMap<String, JobTypeInfo> jobTypes = new HashMap<>();//jobType -> processingTime or processingTimeWeight
     public static class Node{
         private final int id;
         public String jobType;
@@ -74,10 +76,10 @@ public class Workflow {
 
     /**
      * add or replace a job type for nodes
-     * @param jobType job type name
+     * @param jobTypeInfo job type name
      */
-    public void addOrReplaceJobType(String jobType, int processingTime){
-        this.jobTypes.put(jobType, processingTime);
+    public void addOrReplaceJobType(String jobTypeName, JobTypeInfo jobTypeInfo){
+        this.jobTypes.put(jobTypeName, jobTypeInfo);
     }
     /**
      * remove a job type for nodes
@@ -102,7 +104,7 @@ public class Workflow {
     public void setJobType(int node, String jobType){
         this.nodes[node-1].jobType = jobType;
     }
-    public int getProcessingTime(int node){
+    public JobTypeInfo getJobTypeInfo(int node){
         return this.jobTypes.get(this.nodes[node-1].jobType);
     }
 

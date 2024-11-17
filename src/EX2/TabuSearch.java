@@ -1,8 +1,9 @@
 package EX2;
 
-import common.Schedule.Schedule;
-import common.Schedule.ScheduleTardiness;
-import common.WorkflowFactory;
+import common.schedule.Schedule;
+import common.schedule.ScheduleTardiness;
+import common.schedule.ScheduleWeightedTardiness;
+import common.workflow.WorkflowFactory;
 import common.utilities;
 
 public class TabuSearch {
@@ -17,14 +18,23 @@ public class TabuSearch {
         int currentCost;
         int bestCost = schedule.getCost();
         int[] bestSchedule = schedule.schedule.clone();
-        System.out.printf("Initial schedule: %s, cost: %d\n", utilities.arrayToString(schedule.schedule), bestCost);
-        for (int iteration=1;iteration < maxIterations;++iteration){
+        boolean outOfNeighbours = false;
+        System.out.printf("Solution Candidates\tP\tg\tT\tgbest\tTabu?\n");
+        System.out.printf("0\t%s\t%d\t∅\t%d\n", utilities.arrayToString(schedule.schedule), bestCost, bestCost);
+        for (int iteration=1;iteration <= maxIterations;++iteration){
             schedule.setStartIndex();
             currentCost = schedule.getCost();
             int neighborCost=0;
-            while (schedule.changeToNextNeighbour()) {//for each neighbor of current iteration schedule
-                if (tabuList.isIn(schedule.getLastPairSwapped()))//skip neighbor if in tabu list
+            String tabuListString = tabuList.toString();
+            while (true) {//for each neighbor of the current iteration schedule
+                if(!schedule.changeToNextNeighbour()){
+                    outOfNeighbours=true;
+                    break;
+                }
+                if (tabuList.isIn(schedule.getLastPairSwapped())){//skip neighbor if in tabu list
+                    System.out.printf("\t%s\t%d\t%s\t%d\t✓\n", utilities.arrayToString(schedule.schedule), schedule.getCost(), tabuListString, bestCost);
                     continue;
+                }
                 neighborCost = schedule.getCost();
                 if (neighborCost < bestCost) {
                     bestCost = neighborCost;
@@ -35,9 +45,11 @@ public class TabuSearch {
                     tabuList.addTabu(schedule.getLastPairSwapped());
                     break;
                 }
-
+                System.out.printf("\t%s\t%d\t%s\t%d\n", utilities.arrayToString(schedule.schedule), neighborCost, tabuListString, bestCost);
             }
-            System.out.printf("Iteration %d: schedule:%s, cost: %d, tabu:%s, best schedule: %s, best cost: %d\n", iteration+1, utilities.arrayToString(schedule.schedule), neighborCost, tabuList.toString(), utilities.arrayToString(bestSchedule) , bestCost);
+            if(outOfNeighbours)
+                break;
+            System.out.printf("%d\t%s\t%d\t%s\t%d\n", iteration, utilities.arrayToString(schedule.schedule), neighborCost, tabuListString, bestCost);
         }
         schedule.schedule = bestSchedule;
         return new OptimalSchedule(schedule, bestCost);
@@ -45,9 +57,20 @@ public class TabuSearch {
     }
 
     public static void main(String[] args) {
-        ScheduleTardiness schedule=new ScheduleTardiness(WorkflowFactory.assignmentWorkflow(),new int[]{30, 29, 23, 10, 9, 14, 13, 12, 4, 20, 22, 3, 27, 28, 8, 7, 19, 21, 26, 18, 25, 17, 15, 6, 24, 16, 5, 11, 2, 1, 31});
+ /*       ScheduleTardiness schedule=new ScheduleTardiness(WorkflowFactory.assignmentWorkflow(),new int[]{30, 29, 23, 10, 9, 14, 13, 12, 4, 20, 22, 3, 27, 28, 8, 7, 19, 21, 26, 18, 25, 17, 15, 6, 24, 16, 5, 11, 2, 1, 31});
         System.out.printf("is initial schedule valid?: %b\n", schedule.isScheduleValid());
-        OptimalSchedule optimalSchedule = tabuSearch(schedule, 20, 10, 10000000);
+        OptimalSchedule optimalSchedule = tabuSearch(schedule, 20, 10, 100);
+        System.out.printf("Optimal schedule: %s, cost: %d\n", utilities.arrayToString(optimalSchedule.schedule.schedule), optimalSchedule.cost);*/
+
+        /*ScheduleWeightedTardiness scheduleT3P7 = new ScheduleWeightedTardiness(WorkflowFactory.t3p7(), new int[]{2, 1, 4, 3});
+        System.out.printf("Is initial schedule valid?: %b\n", scheduleT3P7.isScheduleValid());
+        OptimalSchedule optimalSchedule = tabuSearch(scheduleT3P7, 2, 100, 4);
+        System.out.printf("Optimal schedule: %s, cost: %d\n", utilities.arrayToString(optimalSchedule.schedule.schedule), optimalSchedule.cost);*/
+
+        ScheduleWeightedTardiness scheduleT3P8 = new ScheduleWeightedTardiness(WorkflowFactory.t3p8(), new int[]{4, 2, 1, 3});
+        System.out.printf("Is initial schedule valid?: %b\n", scheduleT3P8.isScheduleValid());
+        OptimalSchedule optimalSchedule = tabuSearch(scheduleT3P8, 2, 20, 5);
         System.out.printf("Optimal schedule: %s, cost: %d\n", utilities.arrayToString(optimalSchedule.schedule.schedule), optimalSchedule.cost);
+
     }
 }

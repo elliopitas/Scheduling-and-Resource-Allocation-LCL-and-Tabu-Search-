@@ -1,8 +1,11 @@
-package common;
+package common.workflow;
+
+import common.workflow.jobTypes.JobTypeInformation;
+import common.workflow.jobTypes.JobTypeInformationWeighted;
 
 public class WorkflowFactory {
-    public static Workflow assignmentWorkflow() {
-        final Workflow workflow = new Workflow(31);
+    public static Workflow<JobTypeInformation> assignmentWorkflow() {
+        final Workflow workflow = new Workflow<JobTypeInformation>(31);
 
         workflow.addEdge(1, 31);
         workflow.addEdge(2, 1);
@@ -43,13 +46,13 @@ public class WorkflowFactory {
         workflow.addEdge(30, 23);
         workflow.addEdge(30, 29);
 
-        workflow.addOrReplaceJobType("onnx", 3);
-        workflow.addOrReplaceJobType("muse", 10);
-        workflow.addOrReplaceJobType("emboss", 2);
-        workflow.addOrReplaceJobType("blur", 5);
-        workflow.addOrReplaceJobType("wave", 6);
-        workflow.addOrReplaceJobType("vii", 14);
-        workflow.addOrReplaceJobType("night", 18);
+        workflow.addOrReplaceJobType("onnx", new JobTypeInformation(3));
+        workflow.addOrReplaceJobType("muse", new JobTypeInformation(10));
+        workflow.addOrReplaceJobType("emboss", new JobTypeInformation(2));
+        workflow.addOrReplaceJobType("blur", new JobTypeInformation(5));
+        workflow.addOrReplaceJobType("wave", new JobTypeInformation(6));
+        workflow.addOrReplaceJobType("vii", new JobTypeInformation(14));
+        workflow.addOrReplaceJobType("night", new JobTypeInformation(18));
 
         workflow.setJobType(1, "onnx");
         workflow.setDueDate(1, 172);
@@ -117,5 +120,48 @@ public class WorkflowFactory {
         return workflow;
     }
 
+    public static Workflow<JobTypeInformationWeighted> t3p7() {
+        Workflow<JobTypeInformationWeighted> workflow = new Workflow<>(4);
+
+        workflow.addOrReplaceJobType("A", new JobTypeInformationWeighted(10, 14));
+        workflow.setJobType(1, "A");
+        workflow.setDueDate(1, 4);
+
+        workflow.addOrReplaceJobType("B", new JobTypeInformationWeighted(10, 12));
+        workflow.setJobType(2, "B");
+        workflow.setDueDate(2, 2);
+
+        workflow.addOrReplaceJobType("C", new JobTypeInformationWeighted(13, 1));
+        workflow.setJobType(3, "C");
+        workflow.setDueDate(3, 1);
+
+        workflow.addOrReplaceJobType("D", new JobTypeInformationWeighted(4, 12));
+        workflow.setJobType(4, "D");
+        workflow.setDueDate(4, 12);
+
+        return workflow;
+    }
+
+    public static Workflow<JobTypeInformationWeighted> t3p8() {
+        Workflow<JobTypeInformationWeighted> workflow = new Workflow<>(4);
+
+        workflow.addOrReplaceJobType("A", new JobTypeInformationWeighted(16, 3));
+        workflow.setJobType(1, "A");
+        workflow.setDueDate(1, 1);
+
+        workflow.addOrReplaceJobType("B", new JobTypeInformationWeighted(11, 4));
+        workflow.setJobType(2, "B");
+        workflow.setDueDate(2, 2);
+
+        workflow.addOrReplaceJobType("C", new JobTypeInformationWeighted(4, 5));
+        workflow.setJobType(3, "C");
+        workflow.setDueDate(3, 7);
+
+        workflow.addOrReplaceJobType("D", new JobTypeInformationWeighted(8, 7));
+        workflow.setJobType(4, "D");
+        workflow.setDueDate(4, 9);
+
+        return workflow;
+    }
 
 }

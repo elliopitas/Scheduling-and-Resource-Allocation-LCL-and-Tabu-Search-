@@ -1,7 +1,7 @@
-package common.Schedule;
+package common.schedule;
 
 import EX2.TabuList;
-import common.Workflow;
+import common.workflow.Workflow;
 
 import java.util.HashSet;
 
@@ -25,7 +25,7 @@ abstract public class Schedule {
 
     private int swapIndex=0;
     private int startIndex;
-    private boolean notFirstTime =false;
+    private boolean notFirstTime = false;
 
     public void setStartIndex() {
         startIndex=swapIndex;
@@ -68,8 +68,8 @@ abstract public class Schedule {
         swapSchedule(scheduleIndexMinus());
     }
     public TabuList.TabuPair getLastPairSwapped(){
-            int previusIndex=scheduleIndexMinus();
-            return new TabuList.TabuPair(schedule[previusIndex], schedule[previusIndex+1]);
+            int previousIndex=scheduleIndexMinus();
+            return new TabuList.TabuPair(schedule[previousIndex], schedule[previousIndex+1]);
     }
     public boolean isScheduleValid(){
         HashSet<Integer> encountered = new HashSet<>(schedule.length);
@@ -91,7 +91,7 @@ abstract public class Schedule {
         int[] completionTimes = new int[workflow.size()];
         int currentTime = 0;
         for (int i = 0; i < workflow.size(); i++) {
-            currentTime += workflow.getProcessingTime(schedule[i]);
+            currentTime += workflow.getJobTypeInfo(schedule[i]).processingTime;
             completionTimes[i] = currentTime;
         }
         return completionTimes;
