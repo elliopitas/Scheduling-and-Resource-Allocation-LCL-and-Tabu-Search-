@@ -29,7 +29,7 @@ public class TabuSearch {
 
         /*System.out.printf("Solution Candidates\tP\tg\tT\tgbest\tTabu?\n");
         System.out.printf("0\t%s\t%d\t∅\t%d\n", utilities.arrayToString(schedule.schedule), bestCost, bestCost);*/
-        Table table = new Table(6, BorderStyle.CLASSIC, ShownBorders.ALL);
+        Table table = new Table(6, BorderStyle.DESIGN_FORMAL_WIDE, ShownBorders.ALL);
         table.addCell("Solution Candidates");
         table.addCell("P");
         table.addCell("g");
