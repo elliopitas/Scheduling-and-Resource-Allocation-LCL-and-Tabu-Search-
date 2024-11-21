@@ -115,6 +115,33 @@ public class Workflow<JobTypeInfo extends JobTypeInformation>{
         return this.nodes[node-1].dueDate;
     }
 
+    public int[] generateInitialSchedule() {
+        Map<Integer, Integer> inDegree = new HashMap<>(nodes.length);//number of dependecies of each node
+        for (Node node : nodes) {// find initial dependencies of each node
+            inDegree.put(node.getId(), getPredecessors(node.getId()).size());
+        }
+        Queue<Integer> queue = new LinkedList<>();//nodes with no dependencies
+        for (Map.Entry<Integer, Integer> entry : inDegree.entrySet()) {//find nodes with no dependencies
+            if (entry.getValue() == 0) {
+                queue.add(entry.getKey());
+            }
+        }
+        int[] topologicalSort = new int[nodes.length];
+        int currentTopologicalSortIndex = 0;
+        while (!queue.isEmpty()) {
+            topologicalSort[++currentTopologicalSortIndex]=queue.poll();
+            for (Node predecessor : getPredecessors(topologicalSort[currentTopologicalSortIndex])) {
+                inDegree.put(predecessor.getId(), inDegree.get(predecessor.getId()) - 1);   //decrease the number of dependencies
+                if (inDegree.get(predecessor.getId()) == 0)//add to queue if no dependencies
+                    queue.add(predecessor.getId());
+            }
+        }
+        if( currentTopologicalSortIndex != nodes.length)
+            throw new IllegalArgumentException("No valid Initial schedule is possible");
+        else
+            return topologicalSort;
+    }
+
     public static void main(String[] args) {
         Workflow workflow = WorkflowFactory.assignmentWorkflow();
         System.out.print("Hello and welcome!");

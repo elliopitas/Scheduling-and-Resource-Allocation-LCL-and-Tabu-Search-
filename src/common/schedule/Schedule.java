@@ -9,9 +9,12 @@ abstract public class Schedule implements Cloneable {
     protected Workflow workflow;
     public int[] schedule;
 
+    protected Schedule(Workflow workflow) {
+        this.workflow = workflow;
+        this.schedule = workflow.generateInitialSchedule();
+    }
     protected Schedule(Workflow workflow, int[] initialSchedule) {
         this.workflow = workflow;
-//        this.schedule = new int[workflow.size()];
         this.schedule = initialSchedule;
     }
 

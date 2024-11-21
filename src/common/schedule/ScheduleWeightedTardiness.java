@@ -8,6 +8,10 @@ public class ScheduleWeightedTardiness extends Schedule{
         super(workflow, initialSchedule);
     }
 
+    public ScheduleWeightedTardiness(Workflow workflow) {
+        super(workflow);
+    }
+
     /**
      * Calculate the sum tardiness of the schedule
      * @return the sum tardiness of the schedule
