@@ -58,7 +58,8 @@ public class TabuList {
      */
     public boolean addTabu(TabuPair tabuPair){
         if(tabuSet.contains(tabuPair))
-            return false;
+//            return false;
+            removalQueue.remove(tabuPair);
         if(removalQueue.size() == size)
             tabuSet.remove(removalQueue.poll());
         removalQueue.add(tabuPair);

@@ -5,7 +5,7 @@ import common.workflow.Workflow;
 
 import java.util.HashSet;
 
-abstract public class Schedule {
+abstract public class Schedule implements Cloneable {
     protected Workflow workflow;
     public int[] schedule;
 
@@ -100,4 +100,14 @@ abstract public class Schedule {
     abstract public int getCost();
 
 
+    @Override
+    public Schedule clone() {//only clone the schedule since it's the only thing changing in place during tabu search
+        try {
+            Schedule clone = (Schedule) super.clone();
+            clone.schedule = schedule.clone();
+            return clone;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError();
+        }
+    }
 }
