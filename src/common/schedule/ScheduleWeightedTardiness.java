@@ -8,8 +8,8 @@ public class ScheduleWeightedTardiness extends Schedule{
         super(workflow, initialSchedule);
     }
 
-    public ScheduleWeightedTardiness(Workflow workflow) {
-        super(workflow);
+    public ScheduleWeightedTardiness(Workflow workflow, boolean generateInitialSchedule) {
+        super(workflow, generateInitialSchedule);
     }
 
     /**

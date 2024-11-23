@@ -10,6 +10,8 @@ import org.nocrala.tools.texttablefmt.BorderStyle;
 import org.nocrala.tools.texttablefmt.Table;
 import org.nocrala.tools.texttablefmt.ShownBorders;
 
+import java.util.ArrayList;
+
 public class TabuSearch {
 
     public TabuSearch() {
@@ -28,7 +30,7 @@ public class TabuSearch {
         int bestCost = schedule.getCost();
         int[] bestSchedule = schedule.schedule.clone();
         boolean outOfNeighbours = false;
-
+        ArrayList<Integer> notableIterations = new ArrayList<>();
 
         /*System.out.printf("Solution Candidates\tP\tg\tT\tgbest\tTabu?\n");
         System.out.printf("0\t%s\t%d\t∅\t%d\n", utilities.arrayToString(schedule.schedule), bestCost, bestCost);*/
@@ -46,6 +48,10 @@ public class TabuSearch {
         table.addCell(String.valueOf(bestCost));
         table.addCell("");
         add_blank_table_row(table);
+
+
+
+
 
 //        ArrayList<String[]> tableData = new ArrayList<>();
 //        tableData.add(new String[]{"0", utilities.arrayToString(schedule.schedule), String.valueOf(bestCost), "∅", String.valueOf(bestCost), ""});
@@ -74,6 +80,7 @@ public class TabuSearch {
                     bestCost = neighborCost;
                     bestSchedule = schedule.schedule.clone();
                     tabuList.addTabu(schedule.getLastPairSwapped());
+                    notableIterations.add(iteration);
                     break;
                 }else if ((currentCost-neighborCost) > -g){ //not the best but accepted for this iteration
                     tabuList.addTabu(schedule.getLastPairSwapped());
@@ -100,6 +107,7 @@ public class TabuSearch {
         }
         System.out.println(table.render());
         schedule.schedule = bestSchedule;
+        System.out.printf("Notable iterations: %s\n", notableIterations);
         return new OptimalSchedule(schedule, bestCost);
 
     }
@@ -128,8 +136,6 @@ public class TabuSearch {
 //        System.out.printf("Is initial schedule valid?: %b\n", scheduleT3P8.isScheduleValid());
         OptimalSchedule optimalScheduleT3P8 = tabuSearch(scheduleT3P8, 2, 20, 5);
         System.out.println(optimalScheduleT3P8);
-
-
 
     }
 }

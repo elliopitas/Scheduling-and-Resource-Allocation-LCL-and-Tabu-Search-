@@ -73,6 +73,16 @@ public class Workflow<JobTypeInfo extends JobTypeInformation>{
         }
         return predecessors;
     }
+    public Set<Integer> getSuccessors(int node){
+        node=node-1;
+        HashSet<Integer> successors = new HashSet<>();
+        for (int i = 0; i < graph.size(); ++i) {
+            if(graph.get(i).contains(nodes[node]))
+                successors.add(i+1);
+        }
+        return successors;
+    }
+
 
     /**
      * add or replace a job type for nodes
@@ -142,8 +152,17 @@ public class Workflow<JobTypeInfo extends JobTypeInformation>{
             return topologicalSort;
     }
 
+    public Set<Integer> getNodes(){
+        HashSet<Integer> nodes = new HashSet<>();
+        for (int i = 0; i < this.nodes.length; i++) {
+            nodes.add(i+1);
+        }
+        return nodes;
+    }
+
     public static void main(String[] args) {
         Workflow workflow = WorkflowFactory.assignmentWorkflow();
+        System.out.printf("2:%s", workflow.getSuccessors(5));
         System.out.print("Hello and welcome!");
 
     }
