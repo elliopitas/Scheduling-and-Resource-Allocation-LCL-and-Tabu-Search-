@@ -164,4 +164,38 @@ public class WorkflowFactory {
         return workflow;
     }
 
+    public static Workflow<JobTypeInformation> lclToyDag() {
+        Workflow<JobTypeInformation> workflow = new Workflow<>(5);
+
+        workflow.addEdge(1, 2);
+        workflow.addEdge(1, 3);
+        workflow.addEdge(3, 4);
+        workflow.addEdge(2, 4);
+        workflow.addEdge(2, 5);
+
+        workflow.addOrReplaceJobType("A", new JobTypeInformation(1));
+        workflow.setJobType(1, "A");
+        workflow.setDueDate(1, 3);
+
+
+        workflow.addOrReplaceJobType("B", new JobTypeInformation(2));
+        workflow.setJobType(2, "B");
+        workflow.setDueDate(2, 1);
+
+
+        workflow.addOrReplaceJobType("C", new JobTypeInformation(3));
+        workflow.setJobType(3, "C");
+        workflow.setDueDate(3, 5);
+
+        workflow.addOrReplaceJobType("D", new JobTypeInformation(4));
+        workflow.setJobType(4, "D");
+        workflow.setDueDate(4, 2);
+
+        workflow.addOrReplaceJobType("E", new JobTypeInformation(5));
+        workflow.setJobType(5, "E");
+        workflow.setDueDate(5, 4);
+
+        return workflow;
+    }
+
 }

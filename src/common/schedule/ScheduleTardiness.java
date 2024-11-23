@@ -19,7 +19,7 @@ public class ScheduleTardiness extends Schedule{
     @Override
     public int getCost() {
         int tardiness = 0;
-        int[] completionTimes= getCompletionTimes();
+        int[] completionTimes = getCompletionTimes();
         for (int i = 0; i < workflow.size(); i++)
             tardiness += Math.max(0, completionTimes[i] - workflow.getDueDate(schedule[i]));
         return tardiness;
@@ -27,7 +27,6 @@ public class ScheduleTardiness extends Schedule{
 
     public static void main(String[] args) {
         Workflow workflow = new Workflow(5);
-
 
         workflow.addOrReplaceJobType("A", new JobTypeInformation(1));
         workflow.setJobType(1, "A");
