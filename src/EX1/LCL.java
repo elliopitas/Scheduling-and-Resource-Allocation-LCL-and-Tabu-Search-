@@ -13,7 +13,7 @@ public class LCL {
 
     public static List<Integer> lcl(Workflow<JobTypeInformation> workflow) {
         int iterCounter = 1;
-        List<Integer> scheduleReversed = new ArrayList();
+        List<Integer> scheduleReversed = new ArrayList<>(workflow.size());
         List<Integer> scheduleTardinessReversed = new ArrayList<>();
 
         // obtain set of jobs in workflow
@@ -21,36 +21,32 @@ public class LCL {
 
         // loop over all jobs in job set until job empty
         while(!jobSet.isEmpty()) {
-            System.out.println("# Iter " + iterCounter);
+            System.out.printf("# Iter %s\n", iterCounter);
 
-            System.out.println("Jobs remaining to schedule: " + jobSet);
+            System.out.printf("Jobs remaining to schedule: %s\n",jobSet);
             // get jobs with no successors or jobs where successors are already in schedule
             Set<Integer> jobsNoSucc = new HashSet<>();
             for (Integer job : jobSet) {
                 Set<Integer> successors = workflow.getSuccessors(job);
-                if (successors.isEmpty() || scheduleReversed.containsAll(successors)) {
+                if (successors.isEmpty() || new HashSet<>(scheduleReversed).containsAll(successors)) {
                     jobsNoSucc.add(job);
                 }
             }
-            System.out.println("Candidate last jobs: " + jobsNoSucc);
+            System.out.printf("Candidate last jobs: %s\n", jobsNoSucc);
 
             // find job l with minimum tardiness when scheduled last
             int bestLastJob = -1;
-            Double minTardiness = Double.POSITIVE_INFINITY;
+            double minTardiness = Double.POSITIVE_INFINITY;
             int completionTimeOfLastJob = sumProcessingTimes(workflow, jobSet);
-            for (Integer job : jobsNoSucc) {
+            for (int job : jobsNoSucc) {
                 int tardiness = Math.max(completionTimeOfLastJob - workflow.getDueDate(job), 0);
                 if (tardiness <= minTardiness) {
                     bestLastJob = job;
-                    minTardiness = (double) tardiness;
+                    minTardiness = tardiness;
                 }
-                System.out.println("    Candidate last job: " + job);
-                System.out.println("        completion time: " + completionTimeOfLastJob);
-                System.out.println("        due date: " + workflow.getDueDate(job));
-                System.out.println("        tardiness: " + tardiness);
+                System.out.printf("\tCandidate last job: %d\n\tCompletion time:%d\n\tDue date:%d\n\tTardiness:%d", job, completionTimeOfLastJob, workflow.getDueDate(job), tardiness);
             }
-            System.out.println("Best candidate last job: " + bestLastJob);
-            System.out.println("    tardiness: " + minTardiness);
+            System.out.printf("Best candidate last job: %d\n\tTardiness: %f", bestLastJob, minTardiness);
 
             // add job l to end of schedule
             scheduleReversed.add(bestLastJob);
@@ -58,19 +54,14 @@ public class LCL {
             jobSet.remove(bestLastJob);
 
             // print iteration info
-            System.out.println("Current partial schedule (reversed): " + scheduleReversed);
-            System.out.println("Job tardiness in current partial schedule (reversed): " + scheduleTardinessReversed);
-            System.out.println("--------");
+            System.out.printf("Current partial schedule (reversed): %s\nJob tardiness in current partial schedule (reversed): %s\n--------\n", scheduleReversed, scheduleTardinessReversed);
             iterCounter++;
         }
 
         // reverse to obtain the non-reversed schedule
         Collections.reverse(scheduleReversed);
         Collections.reverse(scheduleTardinessReversed);
-        System.out.println("== LCL END ==");
-        System.out.println("Optimal schedule: " + scheduleReversed);
-        System.out.println("Optimal schedule tardiness: " + scheduleTardinessReversed);
-        System.out.println(String.format("Max tardiness overall: " + Collections.max(scheduleTardinessReversed)));
+        System.out.printf("== LCL END ==\nOptimal schedule: %s\nOptimal schedule tardiness: %s\nMax tardiness overall: %d\n", scheduleReversed, scheduleTardinessReversed, Collections.max(scheduleTardinessReversed));
         return scheduleReversed;
     }
 
@@ -83,7 +74,7 @@ public class LCL {
     }
 
     public static void main(String[] args) {
-        Workflow assignmentWorkflow = WorkflowFactory.assignmentWorkflow();
+        Workflow<JobTypeInformation> assignmentWorkflow = WorkflowFactory.assignmentWorkflow();
         List<Integer> optimalSched = lcl(assignmentWorkflow);
         ScheduleTardiness schedule = new ScheduleTardiness(assignmentWorkflow, optimalSched.stream().mapToInt(Integer::intValue).toArray());
         System.out.println("Is schedule valid: " + schedule.isScheduleValid());
