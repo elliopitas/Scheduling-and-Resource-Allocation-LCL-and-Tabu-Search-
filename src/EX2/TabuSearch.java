@@ -1,5 +1,6 @@
 package EX2;
 
+import common.schedule.OptimalSchedule;
 import common.schedule.Schedule;
 import common.schedule.ScheduleTardiness;
 import common.schedule.ScheduleWeightedTardiness;
@@ -14,12 +15,7 @@ public class TabuSearch {
     public TabuSearch() {
     }
 
-    public record OptimalSchedule(Schedule schedule, int cost) {
-        @Override
-        public String toString() {
-            return String.format("Optimal schedule: %s, cost: %d\n", utilities.arrayToString(schedule.schedule), cost);
-        }
-    }
+
     public static void add_blank_table_row(Table table){
         for (int i = 0; i < 6; i++) {
             table.addCell("");
@@ -32,6 +28,7 @@ public class TabuSearch {
         int bestCost = schedule.getCost();
         int[] bestSchedule = schedule.schedule.clone();
         boolean outOfNeighbours = false;
+
 
         /*System.out.printf("Solution Candidates\tP\tg\tT\tgbest\tTabu?\n");
         System.out.printf("0\t%s\t%d\t∅\t%d\n", utilities.arrayToString(schedule.schedule), bestCost, bestCost);*/
