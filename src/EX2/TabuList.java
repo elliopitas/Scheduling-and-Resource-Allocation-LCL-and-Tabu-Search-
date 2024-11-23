@@ -57,6 +57,8 @@ public class TabuList {
      * @return true if the pair is added to the tabu list, false otherwise
      */
     public boolean addTabu(TabuPair tabuPair){
+        if(size<=0)
+            return false;
         if(tabuSet.contains(tabuPair))
 //            return false;
             removalQueue.remove(tabuPair);
