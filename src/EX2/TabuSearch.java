@@ -116,6 +116,7 @@ public class TabuSearch {
         ScheduleTardiness schedule=new ScheduleTardiness(WorkflowFactory.assignmentWorkflow(),new int[]{30, 29, 23, 10, 9, 14, 13, 12, 4, 20, 22, 3, 27, 28, 8, 7, 19, 21, 26, 18, 25, 17, 15, 6, 24, 16, 5, 11, 2, 1, 31});
         System.out.printf("Assignment Workflow initial schedule: %s, L=20, γ=10, κ=10\n", utilities.arrayToString(schedule.schedule));
         System.out.printf("is initial schedule valid?: %b\n", schedule.isScheduleValid());
+//        tryDifferentGammaAndL(schedule, 50, 200);
         OptimalSchedule optimalSchedule = tabuSearch(schedule.clone(), 20, 10, 10);
         System.out.print(optimalSchedule);
         System.out.printf("Assignment Workflow initial schedule: %s, L=20, γ=10, κ=100\n", utilities.arrayToString(schedule.schedule));
