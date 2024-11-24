@@ -44,9 +44,9 @@ public class LCL {
                     bestLastJob = job;
                     minTardiness = tardiness;
                 }
-                System.out.printf("\tCandidate last job: %d\n\tCompletion time:%d\n\tDue date:%d\n\tTardiness:%d", job, completionTimeOfLastJob, workflow.getDueDate(job), tardiness);
+                System.out.printf("\tCandidate last job: %d\n\tCompletion time:%d\n\tDue date:%d\n\tTardiness:%d\n", job, completionTimeOfLastJob, workflow.getDueDate(job), tardiness);
             }
-            System.out.printf("Best candidate last job: %d\n\tTardiness: %f", bestLastJob, minTardiness);
+            System.out.printf("Best candidate last job: %d\n\tTardiness: %f\n", bestLastJob, minTardiness);
 
             // add job l to end of schedule
             scheduleReversed.add(bestLastJob);
