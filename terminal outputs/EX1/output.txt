@@ -1,0 +1,429 @@
+C:\Users\Georg\.jdks\openjdk-23.0.1\bin\java.exe "-javaagent:C:\Users\Georg\AppData\Local\Programs\IntelliJ IDEA Ultimate\lib\idea_rt.jar=61721:C:\Users\Georg\AppData\Local\Programs\IntelliJ IDEA Ultimate\bin" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath B:\programming\assignments\70068-scheduling-and-resource-allocation\out\production\70068-scheduling-and-resource-allocation;B:\programming\assignments\70068-scheduling-and-resource-allocation\lib\text-table-formatter-1.2.4.jar;B:\programming\assignments\70068-scheduling-and-resource-allocation\lib\text-table-formatter-1.2.4-javadoc.jar EX1.LCL
+# Iter 1
+Jobs remaining to schedule: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+Candidate last jobs: [31]
+	Candidate last job: 31
+	Completion time:170
+	Due date:269
+	Tardiness:0Best candidate last job: 31
+	Tardiness: 0.000000Current partial schedule (reversed): [31]
+Job tardiness in current partial schedule (reversed): [0]
+--------
+# Iter 2
+Jobs remaining to schedule: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+Candidate last jobs: [1]
+	Candidate last job: 1
+	Completion time:160
+	Due date:172
+	Tardiness:0Best candidate last job: 1
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1]
+Job tardiness in current partial schedule (reversed): [0, 0]
+--------
+# Iter 3
+Jobs remaining to schedule: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+Candidate last jobs: [2, 11]
+	Candidate last job: 2
+	Completion time:157
+	Due date:82
+	Tardiness:75	Candidate last job: 11
+	Completion time:157
+	Due date:253
+	Tardiness:0Best candidate last job: 11
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11]
+Job tardiness in current partial schedule (reversed): [0, 0, 0]
+--------
+# Iter 4
+Jobs remaining to schedule: [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+Candidate last jobs: [2, 15]
+	Candidate last job: 2
+	Completion time:152
+	Due date:82
+	Tardiness:70	Candidate last job: 15
+	Completion time:152
+	Due date:355
+	Tardiness:0Best candidate last job: 15
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0]
+--------
+# Iter 5
+Jobs remaining to schedule: [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+Candidate last jobs: [2]
+	Candidate last job: 2
+	Completion time:147
+	Due date:82
+	Tardiness:65Best candidate last job: 2
+	Tardiness: 65.000000Current partial schedule (reversed): [31, 1, 11, 15, 2]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65]
+--------
+# Iter 6
+Jobs remaining to schedule: [3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+Candidate last jobs: [5]
+	Candidate last job: 5
+	Completion time:137
+	Due date:93
+	Tardiness:44Best candidate last job: 5
+	Tardiness: 44.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44]
+--------
+# Iter 7
+Jobs remaining to schedule: [3, 4, 6, 7, 8, 9, 10, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+Candidate last jobs: [16, 24, 12]
+	Candidate last job: 16
+	Completion time:132
+	Due date:34
+	Tardiness:98	Candidate last job: 24
+	Completion time:132
+	Due date:141
+	Tardiness:0	Candidate last job: 12
+	Completion time:132
+	Due date:307
+	Tardiness:0Best candidate last job: 12
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0]
+--------
+# Iter 8
+Jobs remaining to schedule: [3, 4, 6, 7, 8, 9, 10, 13, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+Candidate last jobs: [16, 24, 13]
+	Candidate last job: 16
+	Completion time:130
+	Due date:34
+	Tardiness:96	Candidate last job: 24
+	Completion time:130
+	Due date:141
+	Tardiness:0	Candidate last job: 13
+	Completion time:130
+	Due date:279
+	Tardiness:0Best candidate last job: 13
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0]
+--------
+# Iter 9
+Jobs remaining to schedule: [3, 4, 6, 7, 8, 9, 10, 14, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]
+Candidate last jobs: [16, 24, 14]
+	Candidate last job: 16
+	Completion time:127
+	Due date:34
+	Tardiness:93	Candidate last job: 24
+	Completion time:127
+	Due date:141
+	Tardiness:0	Candidate last job: 14
+	Completion time:127
+	Due date:73
+	Tardiness:54Best candidate last job: 24
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0]
+--------
+# Iter 10
+Jobs remaining to schedule: [3, 4, 6, 7, 8, 9, 10, 14, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 30]
+Candidate last jobs: [16, 25, 14]
+	Candidate last job: 16
+	Completion time:122
+	Due date:34
+	Tardiness:88	Candidate last job: 25
+	Completion time:122
+	Due date:209
+	Tardiness:0	Candidate last job: 14
+	Completion time:122
+	Due date:73
+	Tardiness:49Best candidate last job: 25
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0]
+--------
+# Iter 11
+Jobs remaining to schedule: [3, 4, 6, 7, 8, 9, 10, 14, 16, 17, 18, 19, 20, 21, 22, 23, 26, 27, 28, 29, 30]
+Candidate last jobs: [16, 26, 14]
+	Candidate last job: 16
+	Completion time:104
+	Due date:34
+	Tardiness:70	Candidate last job: 26
+	Completion time:104
+	Due date:217
+	Tardiness:0	Candidate last job: 14
+	Completion time:104
+	Due date:73
+	Tardiness:31Best candidate last job: 26
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0]
+--------
+# Iter 12
+Jobs remaining to schedule: [3, 4, 6, 7, 8, 9, 10, 14, 16, 17, 18, 19, 20, 21, 22, 23, 27, 28, 29, 30]
+Candidate last jobs: [16, 27, 28, 14]
+	Candidate last job: 16
+	Completion time:94
+	Due date:34
+	Tardiness:60	Candidate last job: 27
+	Completion time:94
+	Due date:256
+	Tardiness:0	Candidate last job: 28
+	Completion time:94
+	Due date:144
+	Tardiness:0	Candidate last job: 14
+	Completion time:94
+	Due date:73
+	Tardiness:21Best candidate last job: 28
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0]
+--------
+# Iter 13
+Jobs remaining to schedule: [3, 4, 6, 7, 8, 9, 10, 14, 16, 17, 18, 19, 20, 21, 22, 23, 27, 29, 30]
+Candidate last jobs: [16, 27, 14]
+	Candidate last job: 16
+	Completion time:91
+	Due date:34
+	Tardiness:57	Candidate last job: 27
+	Completion time:91
+	Due date:256
+	Tardiness:0	Candidate last job: 14
+	Completion time:91
+	Due date:73
+	Tardiness:18Best candidate last job: 27
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0]
+--------
+# Iter 14
+Jobs remaining to schedule: [3, 4, 6, 7, 8, 9, 10, 14, 16, 17, 18, 19, 20, 21, 22, 23, 29, 30]
+Candidate last jobs: [16, 29, 14]
+	Candidate last job: 16
+	Completion time:89
+	Due date:34
+	Tardiness:55	Candidate last job: 29
+	Completion time:89
+	Due date:307
+	Tardiness:0	Candidate last job: 14
+	Completion time:89
+	Due date:73
+	Tardiness:16Best candidate last job: 29
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0]
+--------
+# Iter 15
+Jobs remaining to schedule: [3, 4, 6, 7, 8, 9, 10, 14, 16, 17, 18, 19, 20, 21, 22, 23, 30]
+Candidate last jobs: [16, 14]
+	Candidate last job: 16
+	Completion time:83
+	Due date:34
+	Tardiness:49	Candidate last job: 14
+	Completion time:83
+	Due date:73
+	Tardiness:10Best candidate last job: 14
+	Tardiness: 10.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10]
+--------
+# Iter 16
+Jobs remaining to schedule: [3, 4, 6, 7, 8, 9, 10, 16, 17, 18, 19, 20, 21, 22, 23, 30]
+Candidate last jobs: [16]
+	Candidate last job: 16
+	Completion time:80
+	Due date:34
+	Tardiness:46Best candidate last job: 16
+	Tardiness: 46.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46]
+--------
+# Iter 17
+Jobs remaining to schedule: [3, 4, 6, 7, 8, 9, 10, 17, 18, 19, 20, 21, 22, 23, 30]
+Candidate last jobs: [17, 6]
+	Candidate last job: 17
+	Completion time:74
+	Due date:233
+	Tardiness:0	Candidate last job: 6
+	Completion time:74
+	Due date:71
+	Tardiness:3Best candidate last job: 17
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16, 17]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46, 0]
+--------
+# Iter 18
+Jobs remaining to schedule: [3, 4, 6, 7, 8, 9, 10, 18, 19, 20, 21, 22, 23, 30]
+Candidate last jobs: [18, 6]
+	Candidate last job: 18
+	Completion time:68
+	Due date:77
+	Tardiness:0	Candidate last job: 6
+	Completion time:68
+	Due date:71
+	Tardiness:0Best candidate last job: 6
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16, 17, 6]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46, 0, 0]
+--------
+# Iter 19
+Jobs remaining to schedule: [3, 4, 7, 8, 9, 10, 18, 19, 20, 21, 22, 23, 30]
+Candidate last jobs: [18, 7]
+	Candidate last job: 18
+	Completion time:66
+	Due date:77
+	Tardiness:0	Candidate last job: 7
+	Completion time:66
+	Due date:217
+	Tardiness:0Best candidate last job: 7
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16, 17, 6, 7]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46, 0, 0, 0]
+--------
+# Iter 20
+Jobs remaining to schedule: [3, 4, 8, 9, 10, 18, 19, 20, 21, 22, 23, 30]
+Candidate last jobs: [18, 8]
+	Candidate last job: 18
+	Completion time:52
+	Due date:77
+	Tardiness:0	Candidate last job: 8
+	Completion time:52
+	Due date:295
+	Tardiness:0Best candidate last job: 8
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16, 17, 6, 7, 8]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46, 0, 0, 0, 0]
+--------
+# Iter 21
+Jobs remaining to schedule: [3, 4, 9, 10, 18, 19, 20, 21, 22, 23, 30]
+Candidate last jobs: [18, 3, 9]
+	Candidate last job: 18
+	Completion time:47
+	Due date:77
+	Tardiness:0	Candidate last job: 3
+	Completion time:47
+	Due date:18
+	Tardiness:29	Candidate last job: 9
+	Completion time:47
+	Due date:290
+	Tardiness:0Best candidate last job: 9
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16, 17, 6, 7, 8, 9]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46, 0, 0, 0, 0, 0]
+--------
+# Iter 22
+Jobs remaining to schedule: [3, 4, 10, 18, 19, 20, 21, 22, 23, 30]
+Candidate last jobs: [18, 3, 10]
+	Candidate last job: 18
+	Completion time:41
+	Due date:77
+	Tardiness:0	Candidate last job: 3
+	Completion time:41
+	Due date:18
+	Tardiness:23	Candidate last job: 10
+	Completion time:41
+	Due date:287
+	Tardiness:0Best candidate last job: 10
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16, 17, 6, 7, 8, 9, 10]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46, 0, 0, 0, 0, 0, 0]
+--------
+# Iter 23
+Jobs remaining to schedule: [3, 4, 18, 19, 20, 21, 22, 23, 30]
+Candidate last jobs: [18, 3]
+	Candidate last job: 18
+	Completion time:36
+	Due date:77
+	Tardiness:0	Candidate last job: 3
+	Completion time:36
+	Due date:18
+	Tardiness:18Best candidate last job: 18
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16, 17, 6, 7, 8, 9, 10, 18]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46, 0, 0, 0, 0, 0, 0, 0]
+--------
+# Iter 24
+Jobs remaining to schedule: [3, 4, 19, 20, 21, 22, 23, 30]
+Candidate last jobs: [3, 19, 21]
+	Candidate last job: 3
+	Completion time:30
+	Due date:18
+	Tardiness:12	Candidate last job: 19
+	Completion time:30
+	Due date:88
+	Tardiness:0	Candidate last job: 21
+	Completion time:30
+	Due date:71
+	Tardiness:0Best candidate last job: 21
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16, 17, 6, 7, 8, 9, 10, 18, 21]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46, 0, 0, 0, 0, 0, 0, 0, 0]
+--------
+# Iter 25
+Jobs remaining to schedule: [3, 4, 19, 20, 22, 23, 30]
+Candidate last jobs: [3, 19, 22]
+	Candidate last job: 3
+	Completion time:28
+	Due date:18
+	Tardiness:10	Candidate last job: 19
+	Completion time:28
+	Due date:88
+	Tardiness:0	Candidate last job: 22
+	Completion time:28
+	Due date:181
+	Tardiness:0Best candidate last job: 22
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16, 17, 6, 7, 8, 9, 10, 18, 21, 22]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+--------
+# Iter 26
+Jobs remaining to schedule: [3, 4, 19, 20, 23, 30]
+Candidate last jobs: [3, 19, 23]
+	Candidate last job: 3
+	Completion time:25
+	Due date:18
+	Tardiness:7	Candidate last job: 19
+	Completion time:25
+	Due date:88
+	Tardiness:0	Candidate last job: 23
+	Completion time:25
+	Due date:340
+	Tardiness:0Best candidate last job: 23
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16, 17, 6, 7, 8, 9, 10, 18, 21, 22, 23]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+--------
+# Iter 27
+Jobs remaining to schedule: [3, 4, 19, 20, 30]
+Candidate last jobs: [3, 19]
+	Candidate last job: 3
+	Completion time:11
+	Due date:18
+	Tardiness:0	Candidate last job: 19
+	Completion time:11
+	Due date:88
+	Tardiness:0Best candidate last job: 19
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16, 17, 6, 7, 8, 9, 10, 18, 21, 22, 23, 19]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+--------
+# Iter 28
+Jobs remaining to schedule: [3, 4, 20, 30]
+Candidate last jobs: [3, 20]
+	Candidate last job: 3
+	Completion time:9
+	Due date:18
+	Tardiness:0	Candidate last job: 20
+	Completion time:9
+	Due date:122
+	Tardiness:0Best candidate last job: 20
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16, 17, 6, 7, 8, 9, 10, 18, 21, 22, 23, 19, 20]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+--------
+# Iter 29
+Jobs remaining to schedule: [3, 4, 30]
+Candidate last jobs: [3]
+	Candidate last job: 3
+	Completion time:6
+	Due date:18
+	Tardiness:0Best candidate last job: 3
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16, 17, 6, 7, 8, 9, 10, 18, 21, 22, 23, 19, 20, 3]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+--------
+# Iter 30
+Jobs remaining to schedule: [4, 30]
+Candidate last jobs: [4]
+	Candidate last job: 4
+	Completion time:4
+	Due date:61
+	Tardiness:0Best candidate last job: 4
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16, 17, 6, 7, 8, 9, 10, 18, 21, 22, 23, 19, 20, 3, 4]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+--------
+# Iter 31
+Jobs remaining to schedule: [30]
+Candidate last jobs: [30]
+	Candidate last job: 30
+	Completion time:2
+	Due date:329
+	Tardiness:0Best candidate last job: 30
+	Tardiness: 0.000000Current partial schedule (reversed): [31, 1, 11, 15, 2, 5, 12, 13, 24, 25, 26, 28, 27, 29, 14, 16, 17, 6, 7, 8, 9, 10, 18, 21, 22, 23, 19, 20, 3, 4, 30]
+Job tardiness in current partial schedule (reversed): [0, 0, 0, 0, 65, 44, 0, 0, 0, 0, 0, 0, 0, 0, 10, 46, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+--------
+== LCL END ==
+Optimal schedule: [30, 4, 3, 20, 19, 23, 22, 21, 18, 10, 9, 8, 7, 6, 17, 16, 14, 29, 27, 28, 26, 25, 24, 13, 12, 5, 2, 15, 11, 1, 31]
+Optimal schedule tardiness: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 10, 0, 0, 0, 0, 0, 0, 0, 0, 44, 65, 0, 0, 0, 0]
+Max tardiness overall: 65
+Is schedule valid: true
+
+Process finished with exit code 0
