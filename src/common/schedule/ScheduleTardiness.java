@@ -3,6 +3,9 @@ package common.schedule;
 import common.workflow.Workflow;
 import common.workflow.jobTypes.JobTypeInformation;
 
+/**
+ * A schedule that has a cost function the sum tardiness of the schedule
+ */
 public class ScheduleTardiness extends Schedule{
     public ScheduleTardiness(Workflow<JobTypeInformation> workflow, int[] initialSchedule) {
         super(workflow, initialSchedule);

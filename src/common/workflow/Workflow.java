@@ -43,23 +43,52 @@ public class Workflow<JobTypeInfo extends JobTypeInformation>{
             this.nodes[i] = new Node(i+1);
         }
     }
+    /**
+     * get the number of nodes in the graph
+     * @return the number of nodes in the graph
+     */
     public int size(){
         return this.nodes.length;
     }
+    /**
+     * add an edge to the graph
+     * @param from
+     * @param to
+     */
     public void addEdge(int from, int to){
 //        this.graph.get(from-1).add(this.nodes[to-1]);
         this.graph.get(to-1).add(this.nodes[from-1]);
     }
+    /**
+     * remove an edge from the graph
+     * @param from
+     * @param to
+     */
     public void removeEdge(int from, int to){
         this.graph.get(from-1).remove(this.nodes[to-1]);
     }
+    /**
+     * check if there is an edge between two nodes
+     * @param from
+     * @param to
+     * @return true if there is an edge between the two nodes, false otherwise
+     */
     public boolean hasEdge(int from, int to){
         return this.graph.get(from-1).contains(this.nodes[to-1]);
     }
-
+    /**
+     * get the predecessors of the node
+     * @param node
+     * @return the predecessors of the node
+     */
     public Set<Node> getPredecessors(int node){
         return this.graph.get(node-1);
     }
+    /**
+     * get all predecessors of the node
+     * @param node
+     * @return all predecessors of the node
+     */
     public Set<Integer> getAllPredecessors(int node){
         HashSet<Integer> predecessors = new HashSet<>();
         Queue<Node> queue = new LinkedList<>();
@@ -73,6 +102,11 @@ public class Workflow<JobTypeInfo extends JobTypeInformation>{
         }
         return predecessors;
     }
+    /**
+     * get the successors of the node
+     * @param node
+     * @return the successors of the node
+     */
     public Set<Integer> getSuccessors(int node){
         node=node-1;
         HashSet<Integer> successors = new HashSet<>();
@@ -100,7 +134,7 @@ public class Workflow<JobTypeInfo extends JobTypeInformation>{
     }
     /**
      * get the job type of the node
-     * @param node
+     * @param node node id
      * @return job type of the node
      */
     public String getJobType(int node){
@@ -108,7 +142,7 @@ public class Workflow<JobTypeInfo extends JobTypeInformation>{
     }
     /**
      * set the job type of the node
-     * @param node
+     * @param node node id
      * @param jobType
      */
     public void setJobType(int node, String jobType){
@@ -118,13 +152,27 @@ public class Workflow<JobTypeInfo extends JobTypeInformation>{
         return this.jobTypes.get(this.nodes[node-1].jobType);
     }
 
+    /**
+     * set the due date of the node
+     * @param node node id
+     * @param dueDate
+     */
     public void setDueDate(int node, int dueDate){
         this.nodes[node-1].dueDate = dueDate;
     }
+
+    /**
+     * get the due date of the node
+     * @param node node id
+     * @return
+     */
     public int getDueDate(int node){
         return this.nodes[node-1].dueDate;
     }
-
+    /**
+     * generate an initial schedule
+     * @return an initial schedule
+     */
     public int[] generateInitialSchedule() {
         Map<Integer, Integer> inDegree = new HashMap<>(nodes.length);//number of dependecies of each node
         for (Node node : nodes) {// find initial dependencies of each node
@@ -151,7 +199,10 @@ public class Workflow<JobTypeInfo extends JobTypeInformation>{
         else
             return topologicalSort;
     }
-
+    /**
+     * get set of all nodes
+     * @return all nodes
+     */
     public Set<Integer> getNodes(){
         HashSet<Integer> nodes = new HashSet<>();
         for (int i = 0; i < this.nodes.length; i++) {

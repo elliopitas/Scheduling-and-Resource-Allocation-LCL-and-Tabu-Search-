@@ -7,6 +7,9 @@ import java.util.Queue;
 
 public class TabuList {
 
+    /**
+     * A pair of indexes saved in the tabu list that are saved in ascending order to avoid duplicates
+     */
     public static class TabuPair{
         final int first, second;
 
@@ -15,6 +18,11 @@ public class TabuList {
             return String.format("{%d,%d}",first, second);
         }
 
+        /**
+         * create a pair of integers making sure to save them in ascending order to avoid duplicates
+         * @param first
+         * @param second
+         */
         public TabuPair(int first, int second) {
             if (first <= second){
                 this.first = first;
@@ -60,8 +68,8 @@ public class TabuList {
         if(size<=0)
             return false;
         if(tabuSet.contains(tabuPair))
-//            return false;
-            removalQueue.remove(tabuPair);
+//            return false; //if already in tabu list don't add it again
+            removalQueue.remove(tabuPair);  //if already in tabu list remove it from the queue and add it again at the end
         if(removalQueue.size() == size)
             tabuSet.remove(removalQueue.poll());
         removalQueue.add(tabuPair);

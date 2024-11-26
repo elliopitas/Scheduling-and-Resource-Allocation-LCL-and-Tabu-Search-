@@ -3,6 +3,9 @@ package common.schedule;
 import common.workflow.Workflow;
 import common.workflow.jobTypes.JobTypeInformationWeighted;
 
+/**
+ * A schedule that has a cost function the sum of the weighted tardiness of the schedule
+ */
 public class ScheduleWeightedTardiness extends Schedule{
     public ScheduleWeightedTardiness(Workflow<JobTypeInformationWeighted> workflow, int[] initialSchedule) {
         super(workflow, initialSchedule);

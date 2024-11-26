@@ -3,6 +3,9 @@ package common.workflow;
 import common.workflow.jobTypes.JobTypeInformation;
 import common.workflow.jobTypes.JobTypeInformationWeighted;
 
+/**
+ * A factory class to create workflows of various exercises used in the assignment
+ */
 public class WorkflowFactory {
     public static Workflow<JobTypeInformation> assignmentWorkflow() {
         final Workflow workflow = new Workflow<JobTypeInformation>(31);
