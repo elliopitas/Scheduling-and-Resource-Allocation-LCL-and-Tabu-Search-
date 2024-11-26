@@ -52,12 +52,6 @@ public class TabuSearch {
         table.addCell("");
         add_blank_table_row(table);
 
-
-
-
-
-//        ArrayList<String[]> tableData = new ArrayList<>();
-//        tableData.add(new String[]{"0", utilities.arrayToString(schedule.schedule), String.valueOf(bestCost), "∅", String.valueOf(bestCost), ""});
         for (int iteration=1;iteration <= maxIterations;++iteration){
             schedule.setStartIndex();
             currentCost = schedule.getCost();

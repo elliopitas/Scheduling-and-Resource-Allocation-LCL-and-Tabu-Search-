@@ -39,16 +39,11 @@ public class TabuList {
             if (this == o) return true;
             if (o == null || getClass() != o.getClass()) return false;
             TabuPair tabuPair = (TabuPair) o;
-//            return (first == tabuPair.first && second == tabuPair.second)||(first == tabuPair.second && second == tabuPair.first);    //do in constructor instead
             return (first == tabuPair.first && second == tabuPair.second);
         }
 
         @Override
         public int hashCode() {
-           /* if (first <= second)  //do in constructor instead
-                return Objects.hash(first, second);
-            else
-                return Objects.hash(second, first);*/
             return Objects.hash(first, second);
         }
     }
