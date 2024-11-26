@@ -7,7 +7,8 @@ The project was made using inteliJ IDEA, so it is recommended to use it to run t
 1. Open the project in inteliJ IDEA
 2. Right-click on the src folder and click "Mark Directory as" > "Sources Root"
 3. Set the project SDK to openJDK 23 when prompted
-4. From the main menu click on "File" > "Project Structure" then "Libraries", then click on the "+" and select the lib directory located in the root.
+4. From the main menu click on "File" > "Project Structure" then "Project", then click on the "+" and  write "out" in the "Compiler output" field to output compiled files to "out" folder in root.
+5. From the main menu click on "File" > "Project Structure" then "Libraries", then click on the "+" and select the lib directory located in the root.
 ### Running EX1
 Open the LCL.java file located in the EX1 package and press the green play button located on the left of the ``main`` method.
 ### Running EX2
