@@ -5,7 +5,6 @@ import common.workflow.jobTypes.JobTypeInformation;
 import java.util.*;
 
 public class Workflow<JobTypeInfo extends JobTypeInformation>{
-//    public boolean[][] graph;
     private final ArrayList<HashSet<Node>> graph;   //reverse adjacency list
     private final Node[] nodes;
     private final HashMap<String, JobTypeInfo> jobTypes = new HashMap<>();//jobType -> processingTime or processingTimeWeight
