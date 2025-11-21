@@ -18,15 +18,30 @@ Running it as described above might result in jetbrains giving an error about th
 Then the program should run without any issues, compiling the project into the out folder in the root.
 ## Running the project from command line
 ## Compiling
+### Linux and macOS
+```shell
+javac -cp "./src/:./lib/*" -d ./out/ ./src/EX1/*.java ./src/EX2/*.java
+```
+### Windows
 ```shell
 javac -cp ".\src\;.\lib\*" -d .\out\ .\src\EX1\*.java .\src\EX2\*.java
 ```
 ## Running
-### EX1
+### Linux and macOS
+#### EX1
 ```shell
-java -cp ".\outTest\;.\lib\*" EX1/LCL
+java -cp "./out/:./lib/*" EX1/LCL
 ```
-### EX2
+#### EX2
 ```shell
-java -cp ".\outTest\;.\lib\*" EX2/TabuSearch
+java -cp "./out/:./lib/*" EX2/TabuSearch
+```
+### Windows
+#### EX1
+```shell
+java -cp ".\out\;.\lib\*" EX1/LCL
+```
+#### EX2
+```shell
+java -cp ".\out\;.\lib\*" EX2/TabuSearch
 ```
