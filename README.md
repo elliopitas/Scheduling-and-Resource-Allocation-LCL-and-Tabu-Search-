@@ -1,4 +1,4 @@
-# Instruction
+# Description
 The description of the project is located in [spec pdf](70068_1_spec.pdf)
 # Running the project
 This project was made using oracle openJDK 23.0.1
